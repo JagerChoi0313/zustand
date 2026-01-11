@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+//zustand
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+import {create} from 'zustand'
+
+//1.创建store
+
+const useStore=create((set)=>{
+return{
+  //状态数据
+  count:0,
+  //修改状态数据的方法
+  inc:()=>{
+    set((state)=>({count: state.count+1}))
+  }
+}
+})
+
+//2.绑定store到组件
+function App(){
+  const {count,inc}=useStore()
+  return(
+    <>
+    <button onClick={inc}>{count}</button>
+    This is App
+    </>
+  )
 }
 
-export default App;
+export default App
